@@ -1,0 +1,384 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1d4ed8;
+    --accent-color: #10b981;
+    --light-color: #f8fafc;
+    --dark-color: #1e293b;
+    --gray-color: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Aseguramos que html y body ocupen toda la altura */
+html {
+    height: 100%;
+}
+
+body {
+    /* Usamos flex para controlar el layout vertical */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* ¡Importante! Ocupa al menos toda la ventana */
+
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos de header */
+header {
+    background-color: white;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-shrink: 0;
+    /* Evita que el header se contraiga */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icono {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.header-acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-btn,
+.volver-btn,
+.guardar-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.logout-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.guardar-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.volver-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.logout-btn:hover,
+.guardar-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.perfil-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.perfil-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: white;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    /* Evita que se contraiga */
+}
+
+.breadcrumb span {
+    color: var(--gray-color);
+}
+
+.breadcrumb span::after {
+    content: " > ";
+    margin: 0 5px;
+}
+
+.breadcrumb span:last-child::after {
+    content: "";
+}
+
+/* ✅ Este es el cambio clave: el contenedor de contenido principal ocupa el espacio restante */
+.perfil-container {
+    flex: 1;
+    /* Empuja el footer al fondo si el contenido es corto */
+    padding: 20px 0;
+    /* Opcional: espacio arriba y abajo */
+}
+
+.perfil-contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.perfil-datos {
+    padding: 20px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.perfil-datos h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--dark-color);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.perfil-dato {
+    margin-bottom: 15px;
+}
+
+.perfil-dato span {
+    font-weight: 600;
+    color: var(--gray-color);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.perfil-dato p {
+    color: var(--dark-color);
+    font-size: 1rem;
+}
+
+.perfil-texto {
+    padding: 20px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.perfil-texto h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--dark-color);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.perfil-texto p {
+    color: var(--dark-color);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 40px 20px 20px;
+    margin-top: auto;
+    /* Opcional, ya no necesario con flex, pero no hace daño */
+    flex-shrink: 0;
+    /* Asegura que el footer no se contraiga */
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.footer-seccion h4 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+.footer-seccion p {
+    margin-bottom: 15px;
+}
+
+.footer-seccion ul {
+    list-style: none;
+}
+
+.footer-seccion ul li {
+    margin-bottom: 8px;
+}
+
+.footer-seccion ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-seccion ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer-logo .logo-icono {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.footer-logo h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.redes-links {
+    display: flex;
+    gap: 15px;
+}
+
+.redes-links a {
+    color: #94a3b8;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.redes-links a:hover {
+    color: white;
+}
+
+.informacionDeContacto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-finalDePagina {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    margin-top: 30px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .perfil-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .header-contenido {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    .header-acciones {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .header-contenido {
+        padding: 10px 0;
+    }
+
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+}

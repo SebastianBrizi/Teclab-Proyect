@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmobiliaria Teclab</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script type="module" src="./js/firebase-config.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-contenido">
+                <div class="logo">
+                    <div class="logo-icono">🏢</div>
+                    <h1>Inmobiliaria</h1>
+                </div>
+
+                <nav>
+                    <nav>
+                        <a href="locales.html">Locales</a>
+                        <a href="noticias.html">Noticias</a>
+                        <a href="publicarPropiedad.html" id="publicar-btn" style="display: none;">Publicar una
+                            propiedad</a>
+                    </nav>
+                </nav>
+
+                <div class="header-acciones">
+                    <!-- Contenedor para los botones de login/registro -->
+                    <div id="auth-buttons" style="display: flex; gap: 0.5rem;">
+                        <button class="acceder-btn">Acceder</button>
+                        <button class="registrarse-btn">Registrate</button>
+                    </div>
+                    <!-- Contenedor para el botón de perfil y logout (inicialmente oculto) -->
+                    <div id="perfil-logout-buttons" style="display: none; gap: 0.5rem;">
+                        <button class="perfil-btn">Perfil</button>
+                        <button class="logout-btn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carrusel -->
+    <div class="carousel-container">
+        <div class="carousel">
+            <div class="carousel-slide active">
+                <img class="imgCarousel" src="img/imgHomeStockpile.jpg" alt="Propiedad 1">
+                <div class="carousel-overlay">
+                    <div class="carousel-tag">Terminado</div>
+                    <div class="carousel-price">USD 104.117</div>
+                    <div class="carousel-info">🛏️ 1 dorm.</div>
+                    <div class="carousel-delivery">📍 Entrega: Inmediata</div>
+                    <div class="carousel-address">AV FRANCISCO ACUÑA D...</div>
+                    <div class="carousel-views">89.701 vistas</div>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img class="imgCarousel" src="img/imgHomeStockpile.jpg" alt="Propiedad 2">
+                <div class="carousel-overlay">
+                    <div class="carousel-tag">En Pozo</div>
+                    <div class="carousel-price">USD 117.000</div>
+                    <div class="carousel-info">🛏️ 1 y 2 dorm.</div>
+                    <div class="carousel-delivery">📍 Entrega: Agosto 2027</div>
+                    <div class="carousel-address">Zapata 200</div>
+                    <div class="carousel-views">23.338 vistas</div>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img class="imgCarousel" src="img/imgHomeStockpile.jpg" alt="Propiedad 3">
+                <div class="carousel-overlay">
+                    <div class="carousel-tag">En Construccion</div>
+                    <div class="carousel-price">USD 51.300</div>
+                    <div class="carousel-info">🛏️ 1 dorm.</div>
+                    <div class="carousel-delivery">📍 Entrega: Noviembre 2025</div>
+                    <div class="carousel-address">Moreno 1700</div>
+                    <div class="carousel-views">22.291 vistas</div>
+                </div>
+            </div>
+
+            <button class="carousel-prev">‹</button>
+            <button class="carousel-next">›</button>
+            <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros-container">
+        <div class="filtros">
+            <select id="ubicacion">
+                <option>Capital Federal</option>
+                <option>Gran Buenos Aires</option>
+                <option>Córdoba</option>
+                <option>Rosario</option>
+            </select>
+
+            <select id="tipo">
+                <option>Venta</option>
+                <option>Alquiler</option>
+                <option>Temporario</option>
+            </select>
+
+            <select id="tipo-propiedad">
+                <option>Departamento</option>
+                <option>Casa</option>
+                <option>Oficina</option>
+                <option>Local Comercial</option>
+            </select>
+
+            <select id="rangoDePrecio">
+                <option>Precio</option>
+                <option>USD 0 - 100.000</option>
+                <option>USD 100.000 - 200.000</option>
+                <option>USD 200.000+</option>
+            </select>
+
+            <select id="Habitaciones">
+                <option>Dorm | Amb</option>
+                <option>1 dorm.</option>
+                <option>2 dorm.</option>
+                <option>3+ dorm.</option>
+            </select>
+
+            <button id="mas-filtros">Más filtros ▼</button>
+            <button class="crear-alerta">Crear alerta 🔍</button>
+        </div>
+
+        <div id="filtros-avanzados" class="filtros-avanzados hidden">
+            <div class="filtros-avanzados-grupos">
+                <label>Superficie</label>
+                <select>
+                    <option>Todas</option>
+                    <option>30m² - 60m²</option>
+                    <option>60m² - 90m²</option>
+                    <option>90m²+</option>
+                </select>
+            </div>
+            <div class="filtros-avanzados-grupos">
+                <label>Antigüedad</label>
+                <select>
+                    <option>Todas</option>
+                    <option>Nuevo</option>
+                    <option>0-5 años</option>
+                    <option>5-10 años</option>
+                    <option>10+ años</option>
+                </select>
+            </div>
+            <div class="filtros-avanzados-grupos">
+                <label>Barrio</label>
+                <select>
+                    <option>Todos los barrios</option>
+                    <option>Palermo</option>
+                    <option>Recoleta</option>
+                    <option>Belgrano</option>
+                    <option>San Telmo</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resultados del Header -->
+    <div class="resultados-header">
+        <div class="resultados-titulo">
+            <h2>Departamentos en Venta en Capital Federal</h2>
+            <p>72.067 resultados</p>
+        </div>
+        <div class="resultados-acciones">
+            <span>Ordenar por:</span>
+            <select id="ordenar-por">
+                <option>Destacado</option>
+                <option>Precio (Menor a Mayor)</option>
+                <option>Precio (Mayor a Menor)</option>
+                <option>Más Recientes</option>
+                <option>Más Vistos</option>
+            </select>
+            <button class="view-map">Ver mapa 📍</button>
+        </div>
+    </div>
+
+    <!-- Listado de propiedades -->
+    <div class="listados-container">
+        <div class="propiedad-card">
+            <div class="imagenDeFondo-card">
+                <img src="img/imgHomeStockpile.jpg" alt="Propiedad 1">
+                <div class="propiedad-precio">USD 195.000 + $260.000 expensas</div>
+                <div class="propiedad-vistas">👁️ 50.345 vistas</div>
+                <div class="propiedad-acciones">
+                    <button>👁️</button>
+                    <button>❤️</button>
+                </div>
+            </div>
+            <div class="propiedad-informacion">
+                <h3>Av. Gral. Indalecio Chenaut 1900</h3>
+                <p class="propiedad-tipo">Departamento en Venta en Las Cañitas, Palermo</p>
+                <div class="propiedad-detalles">
+                    <span>📏 75 m² cubie.</span>
+                    <span>🛏️ 1 dorm.</span>
+                    <span>🏠 20 años</span>
+                </div>
+                <p class="propiedad-descripcion">IMPECABLE DÚPLEX! TODO A NUEVO! Balcón con espectacular vista abierta y
+                    al río! Todo luz y sol! Piscina y solárium! ÚNICO!</p>
+                <div class="propiedad-caracteristicas">
+                    <span>Balcón</span>
+                    <span>Piscina</span>
+                    <span>Solárium</span>
+                    <span>Excelente distribución</span>
+                </div>
+                <div class="propiedad-agente">
+                    <img src="https://placehold.co/80x40/2563eb/ffffff?text=Agent+Logo" alt="Agente">
+                </div>
+                <div class="propiedad-contacto">
+                    <button class="whatsapp-btn">WhatsApp 💬</button>
+                    <button class="contacto-btn">Contactar 📧</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad-card">
+            <div class="imagenDeFondo-card">
+                <img src="img/imgHomeStockpile.jpg" alt="Propiedad 2">
+                <div class="propiedad-precio">USD 150.000 + $180.000 expensas</div>
+                <div class="propiedad-vistas">👁️ 32.189 vistas</div>
+                <div class="propiedad-acciones">
+                    <button>👁️</button>
+                    <button>❤️</button>
+                </div>
+            </div>
+            <div class="propiedad-informacion">
+                <h3>Av. Santa Fe 2500</h3>
+                <p class="propiedad-tipo">Departamento en Venta en Recoleta</p>
+                <div class="propiedad-detalles">
+                    <span>📏 60 m² cubie.</span>
+                    <span>🛏️ 2 dorm.</span>
+                    <span>🏠 15 años</span>
+                </div>
+                <p class="propiedad-descripcion">Excelente departamento en pleno corazón de Recoleta. Muy luminoso, con
+                    amplio balcón y vista a la plaza. Ideal para inversión o vivienda propia.</p>
+                <div class="propiedad-caracteristicas">
+                    <span>Balcón</span>
+                    <span>Vista a plaza</span>
+                    <span>Muy luminoso</span>
+                </div>
+                <div class="propiedad-agente">
+                    <img src="https://placehold.co/80x40/2563eb/ffffff?text=Agent+Logo" alt="Agente">
+                </div>
+                <div class="propiedad-contacto">
+                    <button class="whatsapp-btn">WhatsApp 💬</button>
+                    <button class="contacto-btn">Contactar 📧</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad-card">
+            <div class="imagenDeFondo-card">
+                <img src="img/imgHomeStockpile.jpg" alt="Propiedad 3">
+                <div class="propiedad-precio">USD 280.000 + $350.000 expensas</div>
+                <div class="propiedad-vistas">👁️ 45.678 vistas</div>
+                <div class="propiedad-acciones">
+                    <button>👁️</button>
+                    <button>❤️</button>
+                </div>
+            </div>
+            <div class="propiedad-informacion">
+                <h3>Calle Florida 1200</h3>
+                <p class="propiedad-tipo">Departamento en Venta en Microcentro</p>
+                <div class="propiedad-detalles">
+                    <span>📏 120 m² cubie.</span>
+                    <span>🛏️ 3 dorm.</span>
+                    <span>🏠 10 años</span>
+                </div>
+                <p class="propiedad-descripcion">Departamento de lujo en el centro financiero de Buenos Aires. Excelente
+                    estado, con amenities completos y seguridad las 24 horas. Perfecto para ejecutivos.</p>
+                <div class="propiedad-caracteristicas">
+                    <span>Amenities completos</span>
+                    <span>Seguridad 24h</span>
+                    <span>Centro financiero</span>
+                </div>
+                <div class="propiedad-agente">
+                    <img src="https://placehold.co/80x40/2563eb/ffffff?text=Agent+Logo" alt="Agente">
+                </div>
+                <div class="propiedad-contacto">
+                    <button class="whatsapp-btn">WhatsApp 💬</button>
+                    <button class="contacto-btn">Contactar 📧</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-seccion">
+                <div class="footer-logo">
+                    <div class="logo-icono">🏢</div>
+                    <h3>Inmobiliaria Teclab</h3>
+                </div>
+                <p>Tu inmobiliaria de confianza</p>
+                <div class="redes-links">
+                    <a href="#">📘</a>
+                    <a href="#">📱</a>
+                    <a href="#">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Enlaces rápidos</h4>
+                <ul>
+                    <li><a href="publicar.html">Publicar propiedad</a></li>
+                    <li><a href="locales.html">Locales</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="FAQ.html">Preguntas frecuentes</a></li>
+                    <li><a href="terminosYCondiciones.html">Términos y condiciones</a></li>
+                    <li><a href="politicasDePrivacidad.html">Política de privacidad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Contáctanos</h4>
+                <div class="informacionDeContacto">
+                    <div>📞 +54 11 1234-5678</div>
+                    <div>📧 info@TeclabPropiedades.com</div>
+                    <div>📍 Av. Chirunflito 12345</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-finalDePagina">
+            <p>&copy; 2025 Teclab. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/index.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

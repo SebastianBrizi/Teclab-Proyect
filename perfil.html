@@ -1,0 +1,132 @@
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Inmobiliaria Teclab</title>
+    <link rel="stylesheet" href="css/perfil.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-contenido">
+                <div class="logo">
+                    <div class="logo-icono">🏢</div>
+                    <h1>Inmobiliaria</h1>
+                </div>
+
+                <nav>
+                    <a href="locales.html">Locales</a>
+                    <a href="noticias.html">Noticias</a>
+                    <a href="publicarPropiedad.html">Publicar una propiedad</a>
+                </nav>
+
+                <div class="header-acciones">
+                    <div id="perfil-logout-buttons" style="display: flex; gap: 0.5rem;">
+                        <button class="modificar-btn">Modificar Perfil</button>
+                        <button class="logout-btn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <div class="perfil-container">
+
+        <div class="perfil-header">
+            <h1>Mi Perfil</h1>
+        </div>
+
+        <div class="perfil-contenido">
+            <div class="perfil-datos">
+                <h2>Datos Personales</h2>
+                <div class="perfil-dato">
+                    <span>Nombre</span>
+                    <p id="perfil-nombre"></p>
+                </div>
+                <div class="perfil-dato">
+                    <span>Apellido</span>
+                    <p id="perfil-apellido"></p>
+                </div>
+                <div class="perfil-dato">
+                    <span>Correo Electrónico</span>
+                    <p id="perfil-email"></p>
+                </div>
+                <div class="perfil-dato">
+                    <span>Estado</span>
+                    <p id="perfil-estado"></p>
+                </div>
+            </div>
+
+            <div class="perfil-texto">
+                <h2>Bienvenido a tu Perfil</h2>
+                <p>
+                    Aquí puedes gestionar toda tu información personal y tus preferencias en la plataforma de
+                    Inmobiliaria Teclab.
+                    Puedes modificar tus datos personales, ver tus propiedades favoritas, gestionar alertas de búsqueda
+                    y
+                    acceder a tu historial de contactos con agentes inmobiliarios.
+                </p>
+                <p>
+                    Para mantener la seguridad de tu cuenta, te recomendamos mantener tus datos actualizados y utilizar
+                    una contraseña segura. Si necesitas ayuda o tienes alguna pregunta, no dudes en contactar a nuestro
+                    equipo de soporte.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-seccion">
+                <div class="footer-logo">
+                    <div class="logo-icono">🏢</div>
+                    <h3>Inmobiliaria Teclab</h3>
+                </div>
+                <p>Tu inmobiliaria de confianza</p>
+                <div class="redes-links">
+                    <a href="#">📘</a>
+                    <a href="#">📱</a>
+                    <a href="#">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Enlaces rápidos</h4>
+                <ul>
+                    <li><a href="publicar.html">Publicar propiedad</a></li>
+                    <li><a href="locales.html">Locales</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="FAQ.html">Preguntas frecuentes</a></li>
+                    <li><a href="terminosYCondiciones.html">Términos y condiciones</a></li>
+                    <li><a href="politicasDePrivacidad.html">Política de privacidad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Contáctanos</h4>
+                <div class="informacionDeContacto">
+                    <div>📞 +54 11 1234-5678</div>
+                    <div>📧 info@TeclabPropiedades.com</div>
+                    <div>📍 Av. Chirunflito 12345</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-finalDePagina">
+            <p>&copy; 2025 Teclab. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./js/firebase-config.js"></script>
+    <script type="module" src="js/perfil.js"></script>
+
+</body>

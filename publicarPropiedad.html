@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Propiedad - Inmobiliaria Teclab</title>
+    <link rel="stylesheet" href="css/publicarPropiedad.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script type="module" src="./js/firebase-config.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-contenido">
+                <div class="logo">
+                    <div class="logo-icono">🏢</div>
+                    <h1>Inmobiliaria</h1>
+                </div>
+
+                <nav>
+                    <a href="locales.html">Locales</a>
+                    <a href="noticias.html">Noticias</a>
+                </nav>
+
+                <div class="header-acciones">
+                    <!-- Contenedor para el botón de perfil y logout (inicialmente oculto) -->
+                    <div id="perfil-logout-buttons" style="display: none; gap: 0.5rem;">
+                        <button class="perfil-btn">Perfil</button>
+                        <button class="logout-btn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="publicar-propiedad-container">
+        <div class="container">
+            <div class="publicar-header">
+                <h1>Publicar una nueva propiedad</h1>
+                <p>Complete el formulario con la información de su propiedad para que pueda ser publicada en nuestra
+                    plataforma.</p>
+            </div>
+
+            <form id="publicar-propiedad-form" class="propiedad-form">
+                <div class="form-section">
+                    <h2>Información básica</h2>
+
+                    <div class="form-group">
+                        <label for="titulo">Título de la propiedad: </label>
+                        <input type="text" id="titulo" name="titulo" required
+                            placeholder="Ej: Departamento en Palermo con balcón y vista al río">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción completa: </label>
+                        <textarea id="descripcion" name="descripcion" rows="6" required
+                            placeholder="Describa las características principales de la propiedad, detalles sobre el barrio, comodidades, etc."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoDeServicio">Tipo de servicio: </label>
+                        <select id="tipoDeServicio" name="tipoDeServicio" required>
+                            <option value="Venta">Venta</option>
+                            <option value="Alquiler">Alquiler</option>
+                            <option value="Temporario">Temporario</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoDePropiedad">Tipo de propiedad: </label>
+                        <select id="tipoDePropiedad" name="tipoDePropiedad" required>
+                            <option value="Departamento">Departamento</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Oficina">Oficina</option>
+                            <option value="Local Comercial">Local Comercial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Ubicación</h2>
+
+                    <div class="form-group">
+                        <label for="ubicacion">Ubicación: </label>
+                        <select id="ubicacion" name="ubicacion" required>
+                            <option value="Capital Federal">Capital Federal</option>
+                            <option value="Gran Buenos Aires">Gran Buenos Aires</option>
+                            <option value="Córdoba">Córdoba</option>
+                            <option value="Santa fe">Rosario</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="barrio">Barrio: </label>
+                        <select id="barrio" name="barrio" required>
+                            <option value="Palermo">Palermo</option>
+                            <option value="Recoleta">Recoleta</option>
+                            <option value="Belgrano">Belgrano</option>
+                            <option value="San Telmo">San Telmo</option>
+                            <option value="Microcentro">Microcentro</option>
+                            <option value="Flores">Flores</option>
+                            <option value="Liniers">Liniers</option>
+                            <option value="GBA">GBA</option>
+                            <option value="Córdoba">Córdoba Capital</option>
+                            <option value="Santa fe">Rosario</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="direccion">Dirección completa: </label>
+                        <input type="text" id="direccion" name="direccion" required
+                            placeholder="Ej: Av. Gral. Indalecio Chenaut 1900">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Detalles de la propiedad</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="precio">Precio: </label>
+                            <input type="number" id="precio" name="precio" required min="0"
+                                placeholder="Ingrese el precio en USD">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expensas">Expensas (si aplica)</label>
+                            <input type="number" id="expensas" name="expensas" min="0"
+                                placeholder="Ingrese el monto de expensas">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="superficie">Superficie cubierta (m²): </label>
+                            <input type="number" id="superficie" name="superficie" required min="1"
+                                placeholder="Ej: 75">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dormitorio">Cantidad de dormitorios: </label>
+                            <select id="dormitorio" name="dormitorio" required>
+                                <option value="1 dormitorio">1 dormitorio</option>
+                                <option value="2 dormitorios">2 dormitorios</option>
+                                <option value="3+ dormitorios">3+ dormitorios</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="antiguedad">Antigüedad: </label>
+                            <select id="antiguedad" name="antiguedad" required>
+                                <option value="">Seleccione antigüedad</option>
+                                <option value="Nuevo">Nuevo</option>
+                                <option value="0 - 5 años">0 - 5 años</option>
+                                <option value="5 - 10 años">5 - 10 años</option>
+                                <option value="10+ años">10+ años</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Características adicionales</h2>
+
+                    <div class="form-group">
+                        <label>Características</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="balcon" name="caracteristicas" value="Balcón">
+                                <label for="balcon">Balcón</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="piscina" name="caracteristicas" value="Piscina">
+                                <label for="piscina">Piscina</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="solariun" name="caracteristicas" value="Solárium">
+                                <label for="solariun">Solárium</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="garaje" name="caracteristicas" value="Garaje">
+                                <label for="garaje">Garaje</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ascensor" name="caracteristicas" value="Ascensor">
+                                <label for="ascensor">Ascensor</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="amueblado" name="caracteristicas" value="Amueblado">
+                                <label for="amueblado">Amueblado</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="aireAcondicionado" name="caracteristicas"
+                                    value="Aire Acondicionado">
+                                <label for="aireAcondicionado">Aire Acondicionado</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lavanderia" name="caracteristicas" value="Lavandería">
+                                <label for="lavanderia">Lavandería</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagenes">Imágenes de la propiedad</label>
+                        <input type="file" id="imagenes" name="imagenes" multiple accept="image/*">
+                        <small>Suba hasta 10 imágenes de la propiedad (formatos JPG, PNG, GIF)</small>
+                        <!-- Contenedor para previsualizar las imágenes seleccionadas -->
+                        <div id="imagenes-preview" class="imagenes-preview"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-publicar">Publicar propiedad</button>
+                    <button type="button" class="btn-cancelar">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-seccion">
+                <div class="footer-logo">
+                    <div class="logo-icono">🏢</div>
+                    <h3>Inmobiliaria Teclab</h3>
+                </div>
+                <p>Tu inmobiliaria de confianza</p>
+                <div class="redes-links">
+                    <a href="#">📘</a>
+                    <a href="#">📱</a>
+                    <a href="#">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Enlaces rápidos</h4>
+                <ul>
+                    <li><a href="publicar.html">Publicar propiedad</a></li>
+                    <li><a href="locales.html">Locales</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="FAQ.html">Preguntas frecuentes</a></li>
+                    <li><a href="terminosYCondiciones.html">Términos y condiciones</a></li>
+                    <li><a href="politicasDePrivacidad.html">Política de privacidad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Contáctanos</h4>
+                <div class="informacionDeContacto">
+                    <div>📞 +54 11 1234-5678</div>
+                    <div>📧 info@TeclabPropiedades.com</div>
+                    <div>📍 Av. Chirunflito 12345</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-finalDePagina">
+            <p>&copy; 2025 Teclab. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/publicarPropiedad.js"></script>
+</body>
+
+</html>

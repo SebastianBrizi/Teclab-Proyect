@@ -1,0 +1,271 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1d4ed8;
+    --accent-color: #10b981;
+    --light-color: #f8fafc;
+    --dark-color: #1e293b;
+    --gray-color: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Formulario de Registro */
+#registro-container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    text-align: center;
+}
+
+#registro-container h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--dark-color);
+}
+
+#formularioDeIngreso {
+    margin: 20px 0;
+}
+
+.formulario-grupo-registro {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.formulario-grupo-registro label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--dark-color);
+}
+
+.formulario-grupo-registro input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+.formulario-grupo-registro input[type="checkbox"]+label {
+    display: inline;
+    font-weight: normal;
+}
+
+.formulario-grupo-registro input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.formulario-grupo-registro input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+#registro-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#registro-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* beneficios */
+
+#beneficios-1 {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    text-align: center;
+}
+
+#beneficios-1 h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark-color);
+}
+
+#beneficios-1 p {
+    color: var(--gray-color);
+    line-height: 1.6;
+}
+
+#beneficios-1 {
+    margin-top: 20px;
+}
+
+
+/* Footer Styles */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 40px 20px 20px;
+    margin-top: auto;
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.footer-seccion h4 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+.footer-seccion p {
+    margin-bottom: 15px;
+}
+
+.footer-seccion ul {
+    list-style: none;
+}
+
+.footer-seccion ul li {
+    margin-bottom: 8px;
+}
+
+.footer-seccion ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-seccion ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer-logo .logo-icono {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.footer-logo h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.redes-links {
+    display: flex;
+    gap: 15px;
+}
+
+.redes-links a {
+    color: #94a3b8;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.redes-links a:hover {
+    color: white;
+}
+
+.informacionDeContacto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-finalDePagina {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    margin-top: 30px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #registro-container {
+        margin: 20px auto;
+        padding: 20px;
+        width: 90%;
+    }
+
+    .formulario-grupo-registro input {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    #registro-btn {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    footer {
+        text-align: center;
+    }
+
+    .informacionDeContacto {
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    #registro-container {
+        padding: 15px;
+    }
+
+    #registro-container h2 {
+        font-size: 1.2rem;
+    }
+
+    .formulario-grupo-registro input {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    #registro-btn {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}
