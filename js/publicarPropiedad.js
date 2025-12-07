@@ -1,50 +1,62 @@
-import { db, auth, storage } from './firebase-config.js';
-import { ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-storage.js";
+import { db, auth } from './firebase-config.js';
 import { collection, addDoc } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import { signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+// === FUNCIONES DE REDIRECCIÓN Y CIERRE DE SESIÓN ===
+
+function redirectToProfile() {
+  window.location.href = 'perfil.html';
+}
+
+async function handleLogout() {
+  try {
+    await signOut(auth);
+    console.log("Sesión cerrada correctamente.");
+    // Opcional: redirigir a la home o login tras cerrar sesión
+    window.location.href = 'index.html';
+  } catch (error) {
+    console.error("Error al cerrar sesión:", error);
+    alert("Error al cerrar sesión. Inténtalo de nuevo.");
+  }
+}
+
+// === MANEJO DEL ESTADO DE AUTENTICACIÓN ===
 
 // Elementos del DOM
 const form = document.getElementById('publicar-propiedad-form');
 const perfilLogoutContainer = document.getElementById('perfil-logout-buttons');
-const imagenesPreview = document.getElementById('imagenes-preview');
 
-// Mostrar/ocultar botones de perfil según autenticación
+// Escuchar cambios en la autenticación
 auth.onAuthStateChanged((user) => {
-  perfilLogoutContainer.style.display = user ? 'flex' : 'none';
+  if (user) {
+    // Usuario autenticado: mostrar botones de perfil/logout
+    perfilLogoutContainer.style.display = 'flex';
+    setupProfileAndLogoutButtons();
+  } else {
+    // No autenticado: ocultar y redirigir
+    perfilLogoutContainer.style.display = 'none';
+    alert("Debes iniciar sesión para acceder a esta página.");
+    window.location.href = 'login.html';
+  }
 });
 
-// Función para previsualizar imágenes
-function previewImages(input) {
-  imagenesPreview.innerHTML = '';
-  const files = input.files;
-  if (files && files.length > 0) {
-    for (let i = 0; i < files.length; i++) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = document.createElement('img');
-        img.src = e.target.result;
-        img.style.width = '100px';
-        img.style.height = '100px';
-        img.style.objectFit = 'cover';
-        img.style.margin = '5px';
-        img.style.borderRadius = '4px';
-        img.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-        imagenesPreview.appendChild(img);
-      };
-      reader.readAsDataURL(files[i]);
-    }
+function setupProfileAndLogoutButtons() {
+  const perfilBtn = document.querySelector('.perfil-btn');
+  const logoutBtn = document.querySelector('.logout-btn');
+
+  // Aseguramos que los listeners no se dupliquen
+  if (perfilBtn) {
+    perfilBtn.onclick = redirectToProfile;
+  }
+
+  if (logoutBtn) {
+    logoutBtn.onclick = handleLogout;
   }
 }
 
-// Asignar evento 'change' al input de imágenes
-document.addEventListener('DOMContentLoaded', () => {
-  const imagenesInput = document.getElementById('imagenes');
-  imagenesInput.addEventListener('change', () => {
-    previewImages(imagenesInput);
-  });
-});
+// === FUNCIONALIDAD DEL FORMULARIO (sin Firebase Storage) ===
 
-// Manejador de envío del formulario
-form.addEventListener('submit', async (e) => {
+form?.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const user = auth.currentUser;
@@ -54,7 +66,6 @@ form.addEventListener('submit', async (e) => {
   }
 
   try {
-    // Obtener valores del formulario
     const titulo = document.getElementById('titulo').value.trim();
     const descripcion = document.getElementById('descripcion').value.trim();
     const tipoDeServicio = document.getElementById('tipoDeServicio').value;
@@ -67,29 +78,21 @@ form.addEventListener('submit', async (e) => {
     const superficie = parseFloat(document.getElementById('superficie').value);
     const dormitorio = document.getElementById('dormitorio').value;
     const antiguedad = document.getElementById('antiguedad').value;
-    const rangoDePrecio = document.getElementById('rangoDePrecio')?.value || '';
 
     const checkboxes = document.querySelectorAll('input[name="caracteristicas"]:checked');
     const caracteristicas = Array.from(checkboxes).map(cb => cb.value);
 
-    const imagenesFiles = Array.from(document.getElementById('imagenes').files);
+    // ✅ Procesar URLs de imágenes (una por línea)
+    const urlsInput = document.getElementById('imagenes-urls')?.value || '';
+    const imagenes = urlsInput
+      .split('\n')
+      .map(url => url.trim())
+      .filter(url => url && url.startsWith('http'));
 
     // Validación básica
     if (!titulo || !descripcion || isNaN(precio) || isNaN(superficie)) {
       alert('Por favor, complete todos los campos obligatorios.');
       return;
-    }
-
-    // Subir imágenes a Firebase Storage
-    const imagenesUrls = [];
-    if (imagenesFiles.length > 0) {
-      for (const file of imagenesFiles) {
-        const fileName = `${Date.now()}_${file.name}`;
-        const storageRef = ref(storage, `propiedades/${fileName}`);
-        await uploadBytesResumable(storageRef, file);
-        const url = await getDownloadURL(storageRef);
-        imagenesUrls.push(url);
-      }
     }
 
     // Objeto de propiedad
@@ -106,9 +109,8 @@ form.addEventListener('submit', async (e) => {
       superficie,
       dormitorio,
       antiguedad,
-      rangoDePrecio,
       caracteristicas,
-      imagenes: imagenesUrls,
+      imagenes,
       userId: user.uid,
       userEmail: user.email,
       fechaPublicacion: new Date(),
@@ -119,10 +121,8 @@ form.addEventListener('submit', async (e) => {
     const docRef = await addDoc(collection(db, 'propiedades'), nuevaPropiedad);
     console.log('Propiedad publicada con ID:', docRef.id);
 
-    // Éxito
     alert('¡Propiedad publicada exitosamente!');
     form.reset();
-    imagenesPreview.innerHTML = '';
 
   } catch (error) {
     console.error('Error al publicar la propiedad:', error);
@@ -133,7 +133,13 @@ form.addEventListener('submit', async (e) => {
 // Botón de cancelar
 document.querySelector('.btn-cancelar')?.addEventListener('click', () => {
   if (confirm('¿Estás seguro de que quieres cancelar? Se perderán todos los datos.')) {
-    form.reset();
-    imagenesPreview.innerHTML = '';
+    form?.reset();
+  }
+});
+
+// === LUCIDE ICONS (si lo usas en esta página) ===
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
   }
 });

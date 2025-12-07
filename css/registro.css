@@ -44,7 +44,7 @@ body {
     color: var(--dark-color);
 }
 
-#formularioDeIngreso {
+#formularioDeRegistro {
     margin: 20px 0;
 }
 
@@ -62,15 +62,19 @@ body {
 
 .formulario-grupo-registro input[type="checkbox"] {
     width: auto;
-    margin-right: 10px;
+    margin-right: 8px;
+    vertical-align: middle;
 }
 
-.formulario-grupo-registro input[type="checkbox"]+label {
+.formulario-grupo-registro input[type="checkbox"] + label {
     display: inline;
     font-weight: normal;
+    color: var(--dark-color);
 }
 
-.formulario-grupo-registro input {
+.formulario-grupo-registro input[type="text"],
+.formulario-grupo-registro input[type="email"],
+.formulario-grupo-registro input[type="password"] {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border-color);
@@ -102,11 +106,10 @@ body {
     background-color: var(--secondary-color);
 }
 
-/* beneficios */
-
+/* Beneficios */
 #beneficios-1 {
     max-width: 800px;
-    margin: 40px auto;
+    margin: 20px auto 40px;
     padding: 30px;
     background-color: white;
     border-radius: 8px;
@@ -126,12 +129,7 @@ body {
     line-height: 1.6;
 }
 
-#beneficios-1 {
-    margin-top: 20px;
-}
-
-
-/* Footer Styles */
+/* Footer */
 footer {
     background-color: var(--dark-color);
     color: white;
@@ -153,12 +151,9 @@ footer {
     color: var(--accent-color);
 }
 
-.footer-seccion p {
-    margin-bottom: 15px;
-}
-
 .footer-seccion ul {
     list-style: none;
+    padding: 0;
 }
 
 .footer-seccion ul li {
@@ -176,38 +171,6 @@ footer {
     padding-left: 5px;
 }
 
-.footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.footer-logo .logo-icono {
-    font-size: 1.5rem;
-    color: var(--accent-color);
-}
-
-.footer-logo h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.redes-links {
-    display: flex;
-    gap: 15px;
-}
-
-.redes-links a {
-    color: #94a3b8;
-    font-size: 1.5rem;
-    transition: var(--transition);
-}
-
-.redes-links a:hover {
-    color: white;
-}
-
 .informacionDeContacto {
     display: flex;
     flex-direction: column;
@@ -215,15 +178,16 @@ footer {
 }
 
 .footer-finalDePagina {
+    max-width: 1200px;
+    margin: 30px auto 0;
     text-align: center;
     padding-top: 20px;
     border-top: 1px solid #334155;
-    margin-top: 30px;
     color: #94a3b8;
     font-size: 0.9rem;
 }
 
-/* Responsive Design */
+/* Responsive */
 @media (max-width: 768px) {
     #registro-container {
         margin: 20px auto;
@@ -231,14 +195,19 @@ footer {
         width: 90%;
     }
 
+    #beneficios-1 {
+        width: 90%;
+        padding: 20px;
+    }
+
     .formulario-grupo-registro input {
         padding: 8px 10px;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
 
     #registro-btn {
         padding: 10px;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
     }
 
     footer {
@@ -259,8 +228,16 @@ footer {
         font-size: 1.2rem;
     }
 
+    #beneficios-1 {
+        padding: 15px;
+    }
+
+    #beneficios-1 h3 {
+        font-size: 1.1rem;
+    }
+
     .formulario-grupo-registro input {
-        padding: 8px 10px;
+        padding: 8px;
         font-size: 0.8rem;
     }
 

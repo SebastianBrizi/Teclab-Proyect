@@ -263,7 +263,8 @@ nav a:hover {
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 0;
+    /* Ajustado */
 }
 
 select,
@@ -282,43 +283,12 @@ button:focus {
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
-#mas-filtros {
-    background-color: white;
-    color: var(--dark-color);
-    border: 1px solid var(--border-color);
-}
-
-.crear-alerta {
+.btn-buscar {
+    /* 🔍 Corrección: Alinea el botón a la derecha */
+    margin-left: auto;
     background-color: var(--accent-color);
     color: white;
     border: none;
-}
-
-.crear-alerta:hover {
-    background-color: #059669;
-}
-
-.filtros-avanzados {
-    display: none;
-    padding: 15px;
-    border-top: 1px solid var(--border-color);
-    margin-top: 15px;
-}
-
-.filtros-avanzados.hidden {
-    display: none;
-}
-
-.filtros-avanzados-grupos {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.filtros-avanzados-grupos label {
-    font-weight: 500;
-    min-width: 80px;
 }
 
 /* Estilos de los resultados del header */
@@ -357,19 +327,6 @@ button:focus {
     font-weight: 500;
 }
 
-.view-map {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.view-map:hover {
-    background-color: var(--secondary-color);
-}
-
 /* Estilos de la lista de propiedades */
 .listados-container {
     max-width: 1200px;
@@ -380,12 +337,15 @@ button:focus {
     gap: 20px;
 }
 
+/* MODIFICADO: Asegura que la tarjeta sea un contenedor flex para su contenido */
 .propiedad-card {
     background-color: white;
     border-radius: 8px;
     box-shadow: 0 2px 10px var(--shadow-color);
     overflow: hidden;
     transition: var(--transition);
+    display: flex; /* Añadido */
+    flex-direction: column; /* Añadido para apilar imagen y contenido */
 }
 
 .propiedad-card:hover {
@@ -397,6 +357,8 @@ button:focus {
     position: relative;
     height: 200px;
     overflow: hidden;
+    /* Añadido: Esto evita que la imagen tome un tamaño flexible */
+    flex-shrink: 0; 
 }
 
 .imagenDeFondo-card img {
@@ -432,33 +394,11 @@ button:focus {
     font-weight: 500;
 }
 
-.propiedad-acciones {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    display: flex;
-    gap: 5px;
-}
-
-.propiedad-acciones button {
-    background-color: rgba(255, 255, 255, 0.8);
-    border: none;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.propiedad-acciones button:hover {
-    background-color: var(--primary-color);
-    color: white;
-}
-
+/* MODIFICADO: Usa Flexbox para llenar el espacio vertical y empujar el contacto */
 .propiedad-informacion {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Permite que este contenedor use todo el espacio vertical restante */
     padding: 15px;
 }
 
@@ -508,6 +448,7 @@ button:focus {
 }
 
 .propiedad-agente {
+    margin-top: 0.5rem;
     margin-bottom: 15px;
 }
 
@@ -518,7 +459,9 @@ button:focus {
     border-radius: 4px;
 }
 
+/* MODIFICADO: margin-top: auto empuja este elemento al final de su contenedor flex (.propiedad-informacion) */
 .propiedad-contacto {
+    margin-top: auto; 
     display: flex;
     gap: 10px;
 }
@@ -689,10 +632,7 @@ footer {
         gap: 10px;
     }
 
-    .filtros-avanzados-grupos {
-        flex-direction: column;
-        gap: 5px;
-    }
+    /* ❌ ELIMINADA: .filtros-avanzados-grupos */
 
     .resultados-header {
         flex-direction: column;
@@ -713,11 +653,7 @@ footer {
         gap: 5px;
     }
 
-    .propiedad-acciones {
-        flex-direction: column;
-        right: 5px;
-        bottom: 5px;
-    }
+    /* ❌ ELIMINADA: .propiedad-acciones (botón de corazón) */
 }
 
 @media (max-width: 480px) {

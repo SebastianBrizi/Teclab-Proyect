@@ -22,8 +22,8 @@
                 </div>
 
                 <nav>
-                    <a href="locales.html">Locales</a>
-                    <a href="noticias.html">Noticias</a>
+                    <a href="index.html">Inicio</a>
+                    <a href="misPropiedades.html">Mis propiedades</a>
                 </nav>
 
                 <div class="header-acciones">
@@ -209,11 +209,12 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="imagenes">Imágenes de la propiedad</label>
-                        <input type="file" id="imagenes" name="imagenes" multiple accept="image/*">
-                        <small>Suba hasta 10 imágenes de la propiedad (formatos JPG, PNG, GIF)</small>
-                        <!-- Contenedor para previsualizar las imágenes seleccionadas -->
-                        <div id="imagenes-preview" class="imagenes-preview"></div>
+                        <label for="imagenes-urls">URLs de las imágenes</label>
+                        <textarea id="imagenes-urls" name="imagenes-urls" rows="4" placeholder="Ingrese una URL por línea. Ejemplo:
+https://i.imgur.com/abc123.jpg
+https://i.imgur.com/def456.png"></textarea>
+                        <small>Ingrese las URLs públicas de las imágenes (una por línea). Puede usar servicios como
+                            ImgBB, Google Drive (con enlace público), etc.</small>
                     </div>
                 </div>
 

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Propiedades - Inmobiliaria Teclab</title>
+    <link rel="stylesheet" href="css/misPropiedades.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="./js/firebase-config.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-contenido">
+                <div class="logo">
+                    <div class="logo-icono">🏢</div>
+                    <h1>Inmobiliaria</h1>
+                </div>
+
+                <nav>
+                    <a href="index.html">Inicio</a>
+                    <a href="misPropiedades.html" id="mis-propiedades-btn" style="display: none;" aria-current="page">Mis propiedades</a>
+                    <a href="publicarPropiedad.html" id="publicar-btn" style="display: none;">Publicar una propiedad</a>
+                </nav>
+
+                <div class="header-acciones">
+                    <div id="auth-buttons" style="display: flex; gap: 0.5rem;">
+                        <button class="acceder-btn">Acceder</button>
+                        <button class="registrarse-btn">Registrate</button>
+                    </div>
+                    <div id="perfil-logout-buttons" style="display: none; gap: 0.5rem;">
+                        <button class="perfil-btn">Perfil</button>
+                        <button class="logout-btn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mis-propiedades-container">
+        <div class="container">
+            <div class="mis-propiedades-header">
+                <h1>Mis Propiedades</h1>
+                <p>Aquí encontrarás todas las propiedades que has publicado en nuestra plataforma.</p>
+            </div>
+
+            <div id="propiedades-estado" class="propiedades-estado">
+                <p>Cargando tus propiedades...</p>
+            </div>
+
+            <div id="propiedades-lista" class="propiedades-lista">
+                </div>
+
+            <div class="publicar-nueva-seccion">
+                <button id="publicar-nueva-btn" class="btn-publicar-nueva">+ Publicar Nueva Propiedad</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-contenido">
+            <div class="footer-seccion">
+                <div class="footer-logo">
+                    <div class="logo-icono">🏢</div>
+                    <h3>Inmobiliaria Teclab</h3>
+                </div>
+                <p>Tu inmobiliaria de confianza</p>
+                <div class="redes-links">
+                    <a href="#">📘</a>
+                    <a href="#">📱</a>
+                    <a href="#">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Enlaces rápidos</h4>
+                <ul>
+                    <li><a href="publicarPropiedad.html">Publicar propiedad</a></li>
+                    <li><a href="locales.html">Locales</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="FAQ.html">Preguntas frecuentes</a></li>
+                    <li><a href="terminosYCondiciones.html">Términos y condiciones</a></li>
+                    <li><a href="politicasDePrivacidad.html">Política de privacidad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-seccion">
+                <h4>Contáctanos</h4>
+                <div class="informacionDeContacto">
+                    <div>📞 +54 11 1234-5678</div>
+                    <div>📧 info@TeclabPropiedades.com</div>
+                    <div>📍 Av. Chirunflito 12345</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-finalDePagina">
+            <p>&copy; 2025 Teclab. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/misPropiedades.js"></script>
+</body>
+
+</html>

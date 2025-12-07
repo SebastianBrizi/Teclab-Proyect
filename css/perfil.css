@@ -10,41 +10,29 @@
     --transition: all 0.3s ease;
 }
 
-/* Aseguramos que html y body ocupen toda la altura */
-html {
-    height: 100%;
-}
-
-body {
-    /* Usamos flex para controlar el layout vertical */
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    /* ¡Importante! Ocupa al menos toda la ventana */
-
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: var(--dark-color);
-    background-color: var(--light-color);
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Estilos de header */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
 header {
     background-color: white;
     box-shadow: 0 2px 10px var(--shadow-color);
     position: sticky;
     top: 0;
     z-index: 1000;
-    flex-shrink: 0;
-    /* Evita que el header se contraiga */
 }
 
 .container {
@@ -127,6 +115,12 @@ nav a:hover {
     background-color: var(--secondary-color);
 }
 
+/* Perfil Contenido */
+.perfil-container {
+    flex: 1;
+    padding: 20px 0;
+}
+
 .perfil-header {
     display: flex;
     justify-content: center;
@@ -137,42 +131,10 @@ nav a:hover {
 }
 
 .perfil-header h1 {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--dark-color);
     text-align: center;
-    letter-spacing: -0.5px;
-}
-
-/* Breadcrumb */
-.breadcrumb {
-    background-color: white;
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--border-color);
-    font-size: 0.9rem;
-    flex-shrink: 0;
-    /* Evita que se contraiga */
-}
-
-.breadcrumb span {
-    color: var(--gray-color);
-}
-
-.breadcrumb span::after {
-    content: " > ";
-    margin: 0 5px;
-}
-
-.breadcrumb span:last-child::after {
-    content: "";
-}
-
-/* ✅ Este es el cambio clave: el contenedor de contenido principal ocupa el espacio restante */
-.perfil-container {
-    flex: 1;
-    /* Empuja el footer al fondo si el contenido es corto */
-    padding: 20px 0;
-    /* Opcional: espacio arriba y abajo */
 }
 
 .perfil-contenido {
@@ -184,14 +146,16 @@ nav a:hover {
     padding: 0 20px;
 }
 
-.perfil-datos {
+.perfil-datos,
+.perfil-texto {
     padding: 20px;
-    background-color: #f8fafc;
+    background-color: white;
     border-radius: 8px;
-    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px var(--shadow-color);
 }
 
-.perfil-datos h2 {
+.perfil-datos h2,
+.perfil-texto h2 {
     font-size: 1.3rem;
     margin-bottom: 20px;
     color: var(--dark-color);
@@ -215,21 +179,6 @@ nav a:hover {
     font-size: 1rem;
 }
 
-.perfil-texto {
-    padding: 20px;
-    background-color: #f8fafc;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-}
-
-.perfil-texto h2 {
-    font-size: 1.3rem;
-    margin-bottom: 20px;
-    color: var(--dark-color);
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color);
-}
-
 .perfil-texto p {
     color: var(--dark-color);
     line-height: 1.6;
@@ -242,9 +191,6 @@ footer {
     color: white;
     padding: 40px 20px 20px;
     margin-top: auto;
-    /* Opcional, ya no necesario con flex, pero no hace daño */
-    flex-shrink: 0;
-    /* Asegura que el footer no se contraiga */
 }
 
 .footer-contenido {
@@ -259,10 +205,6 @@ footer {
     font-size: 1.1rem;
     margin-bottom: 15px;
     color: var(--accent-color);
-}
-
-.footer-seccion p {
-    margin-bottom: 15px;
 }
 
 .footer-seccion ul {
@@ -361,6 +303,10 @@ footer {
         width: 100%;
         justify-content: center;
     }
+
+    .perfil-header h1 {
+        font-size: 1.6rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -374,5 +320,9 @@ footer {
 
     .logo h1 {
         font-size: 1.2rem;
+    }
+
+    .perfil-header h1 {
+        font-size: 1.4rem;
     }
 }

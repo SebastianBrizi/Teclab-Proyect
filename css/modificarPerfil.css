@@ -10,41 +10,29 @@
     --transition: all 0.3s ease;
 }
 
-/* Aseguramos que html y body ocupen toda la altura */
-html {
-    height: 100%;
-}
-
-body {
-    /* Usamos flex para controlar el layout vertical */
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    /* ¡Importante! Ocupa al menos toda la ventana */
-
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: var(--dark-color);
-    background-color: var(--light-color);
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Estilos de header */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
 header {
     background-color: white;
     box-shadow: 0 2px 10px var(--shadow-color);
     position: sticky;
     top: 0;
     z-index: 1000;
-    flex-shrink: 0;
-    /* Evita que el header se contraiga */
 }
 
 .container {
@@ -118,19 +106,23 @@ nav a:hover {
     color: white;
 }
 
+.volver-btn,
 .guardar-btn {
     background-color: var(--secondary-color);
     color: white;
 }
 
-.volver-btn {
-    background-color: var(--secondary-color);
-    color: white;
-}
-
 .logout-btn:hover,
+.volver-btn:hover,
 .guardar-btn:hover {
     background-color: var(--secondary-color);
+    opacity: 0.9;
+}
+
+/* Contenido principal */
+.perfil-container {
+    flex: 1;
+    padding: 20px 0;
 }
 
 .perfil-header {
@@ -143,42 +135,10 @@ nav a:hover {
 }
 
 .perfil-header h1 {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--dark-color);
     text-align: center;
-    letter-spacing: -0.5px;
-}
-
-/* Breadcrumb */
-.breadcrumb {
-    background-color: white;
-    padding: 10px 20px;
-    border-bottom: 1px solid var(--border-color);
-    font-size: 0.9rem;
-    flex-shrink: 0;
-    /* Evita que se contraiga */
-}
-
-.breadcrumb span {
-    color: var(--gray-color);
-}
-
-.breadcrumb span::after {
-    content: " > ";
-    margin: 0 5px;
-}
-
-.breadcrumb span:last-child::after {
-    content: "";
-}
-
-/* ✅ Este es el cambio clave: el contenedor de contenido principal ocupa el espacio restante */
-.perfil-container {
-    flex: 1;
-    /* Empuja el footer al fondo si el contenido es corto */
-    padding: 20px 0;
-    /* Opcional: espacio arriba y abajo */
 }
 
 .perfil-contenido {
@@ -190,14 +150,15 @@ nav a:hover {
     padding: 0 20px;
 }
 
-.perfil-datos {
+/* Formulario de modificación */
+.form-container {
     padding: 20px;
-    background-color: #f8fafc;
+    background-color: white;
     border-radius: 8px;
-    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px var(--shadow-color);
 }
 
-.perfil-datos h2 {
+.form-container h2 {
     font-size: 1.3rem;
     margin-bottom: 20px;
     color: var(--dark-color);
@@ -205,27 +166,71 @@ nav a:hover {
     border-bottom: 1px solid var(--border-color);
 }
 
-.perfil-dato {
+.form-group {
     margin-bottom: 15px;
 }
 
-.perfil-dato span {
-    font-weight: 600;
-    color: var(--gray-color);
+.form-group label {
     display: block;
     margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--dark-color);
 }
 
-.perfil-dato p {
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.readonly-value,
+#perfil-email-display {
     color: var(--dark-color);
     font-size: 1rem;
+    padding: 10px 0;
 }
 
+#alerta-error,
+#alerta-exito {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    display: none;
+}
+
+#alerta-error {
+    color: white;
+    background-color: #ef4444;
+}
+
+#alerta-exito {
+    color: white;
+    background-color: var(--accent-color);
+}
+
+.guardar-btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+/* Texto informativo */
 .perfil-texto {
     padding: 20px;
-    background-color: #f8fafc;
+    background-color: white;
     border-radius: 8px;
-    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px var(--shadow-color);
 }
 
 .perfil-texto h2 {
@@ -248,9 +253,6 @@ footer {
     color: white;
     padding: 40px 20px 20px;
     margin-top: auto;
-    /* Opcional, ya no necesario con flex, pero no hace daño */
-    flex-shrink: 0;
-    /* Asegura que el footer no se contraiga */
 }
 
 .footer-contenido {
@@ -267,12 +269,9 @@ footer {
     color: var(--accent-color);
 }
 
-.footer-seccion p {
-    margin-bottom: 15px;
-}
-
 .footer-seccion ul {
     list-style: none;
+    padding: 0;
 }
 
 .footer-seccion ul li {
@@ -329,10 +328,11 @@ footer {
 }
 
 .footer-finalDePagina {
+    max-width: 1200px;
+    margin: 30px auto 0;
     text-align: center;
     padding-top: 20px;
     border-top: 1px solid #334155;
-    margin-top: 30px;
     color: #94a3b8;
     font-size: 0.9rem;
 }
@@ -367,6 +367,10 @@ footer {
         width: 100%;
         justify-content: center;
     }
+
+    .perfil-header h1 {
+        font-size: 1.6rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -380,5 +384,14 @@ footer {
 
     .logo h1 {
         font-size: 1.2rem;
+    }
+
+    .perfil-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .guardar-btn {
+        padding: 10px;
+        font-size: 0.95rem;
     }
 }

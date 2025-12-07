@@ -1,0 +1,328 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1d4ed8;
+    --accent-color: #10b981;
+    --light-color: #f8fafc;
+    --dark-color: #1e293b;
+    --gray-color: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🔄 CORRECCIÓN 1: Configuración para Sticky Footer (footer siempre abajo) */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el cuerpo ocupe al menos toda la altura de la vista */
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+}
+
+/* Permite que el contenedor principal ocupe todo el espacio vertical restante */
+main.container {
+    flex: 1; 
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* ========================================= */
+/* ESTILOS REUTILIZADOS DEL HEADER Y BOTONES */
+/* ========================================= */
+
+header {
+    background-color: white;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icono {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.header-acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acceder-btn,
+.registrarse-btn,
+.perfil-btn,
+.logout-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.acceder-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.registrarse-btn {
+    background-color: white;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.perfil-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.logout-btn {
+    background-color: var(--gray-color);
+    color: white;
+}
+
+.acceder-btn:hover,
+.perfil-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.registrarse-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.logout-btn:hover {
+    background-color: var(--dark-color);
+}
+
+/* ========================================= */
+/* ESTILOS DEL FORMULARIO/PÁGINA DE CONTACTO 📞 */
+/* ========================================= */
+
+.contacto-principal {
+    max-width: 600px;
+    /* 🔄 CORRECCIÓN 2: Centrado horizontal del bloque de contacto */
+    margin: 0 auto; 
+    
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color); 
+}
+
+.contacto-principal h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.contacto-principal p {
+    margin-bottom: 30px;
+    color: var(--gray-color);
+    font-size: 1.1rem;
+}
+
+.contacto-principal .informacionDeContacto {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.contacto-principal .informacionDeContacto div {
+    padding: 5px 0;
+}
+
+.contacto-principal .informacionDeContacto span {
+    font-weight: 600;
+    color: var(--dark-color);
+    display: inline-block;
+    min-width: 120px;
+}
+
+/* Estilo del botón de WhatsApp */
+.whatsapp-btn {
+    background-color: #25D366;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+}
+
+.contacto-principal > .whatsapp-btn {
+    display: block; 
+    text-decoration: none; 
+    width: 100%; 
+    max-width: 300px; 
+    text-align: center;
+    margin: 20px auto 0 auto; /* Centrar el botón dentro del div */
+}
+
+/* ========================================= */
+/* ESTILOS DEL FOOTER (reutilizados) */
+/* ========================================= */
+
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 40px 20px 20px;
+    /* No necesita margin-top gracias a flex: 1 en main.container */
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.footer-seccion h4 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+.footer-seccion ul {
+    list-style: none;
+}
+
+.footer-seccion ul li {
+    margin-bottom: 8px;
+}
+
+.footer-seccion ul li a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-seccion ul li a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.footer-logo .logo-icono {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.footer-finalDePagina {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    margin-top: 30px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+/* ========================================= */
+/* MEDIA QUERIES (REUTILIZADOS) */
+/* ========================================= */
+
+@media (max-width: 768px) {
+    .header-contenido {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .header-acciones {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .contacto-principal {
+        padding: 20px 15px;
+        max-width: 100%;
+    }
+
+    .contacto-principal h2 {
+        font-size: 1.5rem;
+    }
+
+    .contacto-principal .informacionDeContacto {
+        font-size: 1rem;
+    }
+
+    .contacto-principal .informacionDeContacto span {
+        display: block;
+        min-width: 0;
+    }
+}

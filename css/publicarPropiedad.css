@@ -21,9 +21,12 @@ body {
     line-height: 1.6;
     color: var(--dark-color);
     background-color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Estilos de header */
+/* Header */
 header {
     background-color: white;
     box-shadow: 0 2px 10px var(--shadow-color);
@@ -87,9 +90,8 @@ nav a:hover {
     gap: 10px;
 }
 
-.acceder-btn,
-.registrarse-btn,
-.perfil-btn {
+.perfil-btn,
+.logout-btn {
     padding: 8px 16px;
     border: none;
     border-radius: 4px;
@@ -98,35 +100,25 @@ nav a:hover {
     transition: var(--transition);
 }
 
-.acceder-btn {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-.registrarse-btn {
-    background-color: white;
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
-}
-
 .perfil-btn {
     background-color: var(--secondary-color);
     color: white;
 }
 
-.acceder-btn:hover,
-.perfil-btn:hover {
-    background-color: var(--secondary-color);
-}
-
-.registrarse-btn:hover {
+.logout-btn {
     background-color: var(--primary-color);
     color: white;
 }
 
-.publicar-propiedad-container {
-    padding: 40px 20px;
-    background-color: #f8fafc;
+.perfil-btn:hover,
+.logout-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Contenido principal */
+main.publicar-propiedad-container {
+    flex: 1;
+    padding: 40px 0;
 }
 
 .publicar-header {
@@ -135,21 +127,23 @@ nav a:hover {
 }
 
 .publicar-header h1 {
-    font-size: 2rem;
+    font-size: 1.8rem;
     color: var(--dark-color);
     margin-bottom: 10px;
 }
 
 .publicar-header p {
     color: var(--gray-color);
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .propiedad-form {
     background-color: white;
     border-radius: 8px;
-    box-shadow: 0 2px 10px var(--shadow-color);
+    box-shadow: 0 4px 20px var(--shadow-color);
     padding: 30px;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .form-section {
@@ -163,7 +157,7 @@ nav a:hover {
 }
 
 .form-section h2 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     color: var(--dark-color);
     margin-bottom: 20px;
     padding-bottom: 10px;
@@ -188,7 +182,7 @@ nav a:hover {
     padding: 10px 12px;
     border: 1px solid var(--border-color);
     border-radius: 4px;
-    font-size: 1rem;
+    font-size: 0.9rem;
     transition: var(--transition);
 }
 
@@ -211,15 +205,15 @@ nav a:hover {
 
 .checkbox-group {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
     margin-top: 10px;
 }
 
 .checkbox-item {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .checkbox-item input[type="checkbox"] {
@@ -231,6 +225,7 @@ nav a:hover {
 .checkbox-item label {
     margin: 0;
     cursor: pointer;
+    font-size: 0.95rem;
 }
 
 .form-actions {
@@ -274,110 +269,12 @@ nav a:hover {
     border-color: var(--primary-color);
 }
 
-/* Estilos responsivos */
-@media (max-width: 768px) {
-    .publicar-propiedad-container {
-        padding: 20px 10px;
-    }
-
-    .propiedad-form {
-        padding: 20px;
-    }
-
-    .form-section h2 {
-        font-size: 1.3rem;
-    }
-
-    .form-row {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .form-actions {
-        flex-direction: column;
-        gap: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .publicar-header h1 {
-        font-size: 1.5rem;
-    }
-
-    .propiedad-form {
-        padding: 15px;
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-        font-size: 0.9rem;
-    }
-
-    .form-actions button {
-        font-size: 0.9rem;
-        padding: 10px 16px;
-    }
-}
-
-/* Estilos para la previsualización de imágenes */
-.imagenes-preview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.imagenes-preview img {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.imagenes-preview .imagen-item {
-    position: relative;
-    width: 100px;
-    height: 100px;
-    border-radius: 4px;
-    overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-.imagenes-preview .imagen-item .remove-btn {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: none;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.imagenes-preview .imagen-item:hover .remove-btn {
-    opacity: 1;
-}
-
-.imagenes-preview .imagen-item .remove-btn:hover {
-    background-color: #dc3545;
-    color: white;
-}
-
-/* Estilos del footer */
+/* Footer */
 footer {
     background-color: var(--dark-color);
     color: white;
     padding: 40px 20px 20px;
-    margin-top: 40px;
+    margin-top: auto;
 }
 
 .footer-contenido {
@@ -394,12 +291,9 @@ footer {
     color: var(--accent-color);
 }
 
-.footer-seccion p {
-    margin-bottom: 15px;
-}
-
 .footer-seccion ul {
     list-style: none;
+    padding: 0;
 }
 
 .footer-seccion ul li {
@@ -456,10 +350,66 @@ footer {
 }
 
 .footer-finalDePagina {
+    max-width: 1200px;
+    margin: 30px auto 0;
     text-align: center;
     padding-top: 20px;
     border-top: 1px solid #334155;
-    margin-top: 30px;
     color: #94a3b8;
     font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .publicar-propiedad-container {
+        padding: 20px 0;
+    }
+
+    .propiedad-form {
+        padding: 20px;
+    }
+
+    .form-section h2 {
+        font-size: 1.25rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .publicar-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .propiedad-form {
+        padding: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 0.85rem;
+        padding: 9px 10px;
+    }
+
+    .form-actions button {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+    }
+
+    .checkbox-item label {
+        font-size: 0.85rem;
+    }
 }
